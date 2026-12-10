@@ -257,15 +257,11 @@ export default function App() {
             <span className="tl tl-yellow" />
             <span className="tl tl-green" />
           </div>
-          <div className="sidebar-top-spacer" />
-          <button className="icon-btn compose-btn" aria-label="New message" title="New message">
-            <Icon name="compose" size={20} />
-          </button>
         </div>
 
-        <div className="sidebar-search">
+        <div className="sidebar-toolbar">
           <div className="search-wrap">
-            <span className="search-icon"><Icon name="search" size={16} /></span>
+            <span className="search-icon"><Icon name="search" size={15} /></span>
             <input
               className="search-input"
               placeholder="Search"
@@ -273,6 +269,9 @@ export default function App() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
+          <button className="icon-btn compose-btn" aria-label="New message" title="New message">
+            <Icon name="compose" size={18} />
+          </button>
         </div>
 
         <div className="chat-list">
@@ -330,19 +329,14 @@ export default function App() {
               </div>
 
               <div className="chat-header-center">
-                <Avatar chat={selectedChat} size={38} className="header-avatar" />
-                <div className="header-title">
+                <div className="header-contact">
+                  <Avatar chat={selectedChat} size={46} className="header-avatar" />
                   <div className="header-name">{selectedChat.name}</div>
-                  <div className={`header-sub ${selectedChat.online ? 'online' : ''}`}>
-                    {headerSubtitle(selectedChat)}
-                  </div>
+                  <div className="header-sub">{headerSubtitle(selectedChat)}</div>
                 </div>
               </div>
 
               <div className="chat-header-right">
-                <button className="icon-btn" aria-label="Audio call" title="Call">
-                  <Icon name="phone" size={20} />
-                </button>
                 <button className="icon-btn" aria-label="Video call" title="Video">
                   <Icon name="video" size={20} />
                 </button>
