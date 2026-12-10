@@ -500,9 +500,9 @@ void PaintRow(
 		auto hq = PainterHighQualityEnabler(p);
 		p.setPen(Qt::NoPen);
 		p.setBrush(bg);
-		const auto radius = st::roundRadiusSmall;
+		const auto radius = 10.;
 		p.drawRoundedRect(
-			QRectF(geometry).marginsRemoved(QMarginsF(8., 2., 8., 2.)),
+			QRectF(geometry).marginsRemoved(QMarginsF(10., 2., 10., 2.)),
 			radius,
 			radius);
 	} else {
@@ -1479,9 +1479,9 @@ void PaintCollapsedRow(
 			p.setPen(Qt::NoPen);
 			p.setBrush(bg);
 			p.drawRoundedRect(
-				QRectF(0, 2, context.width, st::dialogsImportantBarHeight - 4).marginsRemoved(QMarginsF(8., 0., 8., 0.)),
-				st::roundRadiusSmall,
-				st::roundRadiusSmall);
+				QRectF(0, 2, context.width, st::dialogsImportantBarHeight - 4).marginsRemoved(QMarginsF(10., 0., 10., 0.)),
+				10.,
+				10.);
 		} else {
 			p.fillRect(
 				QRect{ 0, 0, context.width, st::dialogsImportantBarHeight },
