@@ -496,7 +496,18 @@ void PaintRow(
 	if (swipeTranslation) {
 		p.translate(swipeMirrored ? swipeTranslation : -swipeTranslation, 0);
 	}
-	p.fillRect(geometry, bg);
+	if (context.active || context.selected) {
+		auto hq = PainterHighQualityEnabler(p);
+		p.setPen(Qt::NoPen);
+		p.setBrush(bg);
+		const auto radius = st::roundRadiusSmall;
+		p.drawRoundedRect(
+			QRectF(geometry).marginsRemoved(QMarginsF(8., 2., 8., 2.)),
+			radius,
+			radius);
+	} else {
+		p.fillRect(geometry, bg);
+	}
 	if (!(flags & Flag::TopicJumpRipple)) {
 		auto ripple = context.active
 			? st::dialogsRippleBgActive
@@ -1461,9 +1472,22 @@ void PaintCollapsedRow(
 		const QString &text,
 		int unread,
 		const PaintContext &context) {
-	p.fillRect(
-		QRect{ 0, 0, context.width, st::dialogsImportantBarHeight },
-		context.selected ? st::dialogsBgOver : context.currentBg);
+	{
+		const auto bg = context.selected ? st::dialogsBgOver : context.currentBg;
+		if (context.selected) {
+			auto hq = PainterHighQualityEnabler(p);
+			p.setPen(Qt::NoPen);
+			p.setBrush(bg);
+			p.drawRoundedRect(
+				QRectF(0, 2, context.width, st::dialogsImportantBarHeight - 4).marginsRemoved(QMarginsF(8., 0., 8., 0.)),
+				st::roundRadiusSmall,
+				st::roundRadiusSmall);
+		} else {
+			p.fillRect(
+				QRect{ 0, 0, context.width, st::dialogsImportantBarHeight },
+				bg);
+		}
+	}
 
 	row.paintRipple(p, 0, 0, context.width);
 
