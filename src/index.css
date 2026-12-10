@@ -1,32 +1,22 @@
 :root {
   --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-hover: #f4f4f5;
-  --surface-active: #3390ec;
-  --text: #000000;
-  --text-secondary: #707579;
-  --text-hint: #a2acb4;
-  --accent: #3390ec;
-  --accent-hover: #2b7fd3;
-  --accent-ripple: rgba(51, 144, 236, 0.12);
-  --border: #e6e8ea;
-  --border-light: #eef0f2;
-  --green: #4dcd5e;
-  --green-check: #4fae4e;
-  --danger: #e53935;
-  --msg-out: #eeffde;
-  --msg-out-shadow: #d4eeb9;
-  --msg-in: #ffffff;
-  --pinned: #bfc5ca;
-  --muted-badge: #c4c9cc;
-  --folder-bg: #293a4c;
-  --folder-bg-active: #17212b;
-  --folder-icon: #8393a3;
-  --folder-icon-active: #5eb5f7;
-  --folder-badge: #5eb5f7;
-  --search-bg: #f1f1f1;
-  --scrollbar: #c5c9cc;
-  --font: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --sidebar-bg: #f5f5f7;
+  --sidebar-hover: #eaeaee;
+  --sidebar-active: #007aff;
+  --text: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #8e8e93;
+  --border: #d8d8dc;
+  --border-light: #e5e5ea;
+  --blue: #007aff;
+  --blue-soft: #0a84ff;
+  --green: #34c759;
+  --gray-bubble: #e9e9eb;
+  --gray-bubble-text: #000000;
+  --out-bubble: #007aff;
+  --out-bubble-text: #ffffff;
+  --danger: #ff3b30;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 *,
@@ -45,49 +35,56 @@ html, body, #root {
 
 body {
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.35;
   color: var(--text);
-  background: #dfe5ec;
+  background: #e8e8ea;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 button {
-  font-family: inherit;
-  border: none;
+  font: inherit;
+  color: inherit;
   background: none;
+  border: none;
   padding: 0;
   margin: 0;
   cursor: pointer;
-  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 input {
-  font-family: inherit;
-  border: none;
-  outline: none;
+  font: inherit;
+  color: inherit;
   background: none;
+  border: none;
   padding: 0;
   margin: 0;
-  color: inherit;
-  font-size: inherit;
+  outline: none;
+  min-width: 0;
+}
+
+img, svg {
+  display: block;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: transparent;
-  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
-:hover::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.15);
-}
-
-img {
-  display: block;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+  background-clip: padding-box;
+  border: 2px solid transparent;
 }
